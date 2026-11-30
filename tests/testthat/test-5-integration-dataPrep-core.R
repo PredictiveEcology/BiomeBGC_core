@@ -27,11 +27,12 @@ test_that("BiomeBGC_dataPrep + BiomeBGC_core run end-to-end for a point studyAre
     modules = c("PredictiveEcology/BiomeBGC_dataPrep@main", "BiomeBGC_core"),
     times   = times,
     paths   = list(
-      projectPath = tempfile("bbgc-integration-point-project-"),
+      projectPath = spadesTestPaths$projectPath,
       modulePath  = spadesTestPaths$modulePath,
+      packagePath = spadesTestPaths$packagePath,
       inputPath   = bbgcInputPath,
-      outputPath  = tempfile("bbgc-integration-point-output-"),
-      cachePath   = tempfile("bbgc-integration-point-cache-")
+      cachePath   = spadesTestPaths$cachePath,
+      outputPath  = file.path(spadesTestPaths$outputPath, projectName)
     ),
 
     # Prepare input objects
@@ -110,11 +111,12 @@ test_that("BiomeBGC_dataPrep + BiomeBGC_core run end-to-end for a polygon studyA
     modules = c("PredictiveEcology/BiomeBGC_dataPrep@main", "BiomeBGC_core"),
     times   = times,
     paths   = list(
-      projectPath = tempfile("bbgc-integration-polygon-project-"),
+      projectPath = spadesTestPaths$projectPath,
       modulePath  = spadesTestPaths$modulePath,
+      packagePath = spadesTestPaths$packagePath,
       inputPath   = bbgcInputPath,
-      outputPath  = tempfile("bbgc-integration-polygon-output-"),
-      cachePath   = tempfile("bbgc-integration-polygon-cache-")
+      cachePath   = spadesTestPaths$cachePath,
+      outputPath  = file.path(spadesTestPaths$outputPath, projectName)
     ),
 
     # Prepare input objects
