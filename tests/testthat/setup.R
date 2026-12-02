@@ -22,12 +22,13 @@ withr::with_options(c(timeout = 600), Require::Install(
 spadesTestPaths <- local({
   root <- tempfile("BiomeBGC_core_test_")
   dir.create(root, recursive = TRUE)
-  modulePath <- normalizePath(file.path(getwd(), "..", "..", ".."), mustWork = TRUE)
+  moduleDir  <- normalizePath(test_path("../.."), winslash = "/")
+  modulePath <- dirname(moduleDir)
 
   list(
-    projectPath   = root,
+    projectPath   = moduleDir,
     modulePath    = modulePath,
-    packagePath   = file.path(root, "packages"),
+    packagePath   = Sys.getenv("R_LIBS_USER"),
     cachePath     = file.path(root, "cache"),
     outputPath    = file.path(root, "outputs"),
     bbgcPath      = file.path(root, "bbgc"),
